@@ -4,6 +4,7 @@ on:
   push:
     paths-ignore:
       - "neru.apk"
+      - "nerumusic.apk"
   workflow_dispatch:
 
 permissions:
@@ -27,12 +28,15 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: neru-apk
-          path: neru/app/build/outputs/apk/debug/*.apk
+          path: |
+            neru/app/build/outputs/apk/debug/*.apk
+            neru/play/build/outputs/apk/debug/*.apk
       # できたapkをリポジトリにも置く（スマホから直接ダウンロードできる）
       - run: |
           cp neru/app/build/outputs/apk/debug/app-debug.apk neru.apk
+          cp neru/play/build/outputs/apk/debug/play-debug.apk nerumusic.apk
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add neru.apk
+          git add neru.apk nerumusic.apk
           git commit -m "apkを更新" || exit 0
           git push
